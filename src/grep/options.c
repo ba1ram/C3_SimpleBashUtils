@@ -8,19 +8,37 @@ FILE* fcreate(char* parentName, int invisible) {
   return parent;
 }
 
+int strnicasestr(const char* haystack, const char* needle) {
+  while (*haystack) {
+    const char* h = haystack;
+    const char* n = needle;
+
+    while (*n && (tolower((unsigned char)*h) == tolower((unsigned char)*n))) {
+      h++;
+      n++;
+    }
+
+    if (*n == '\0') {
+      return 1;  // Совпадение найдено
+    }
+
+    haystack++;
+  }
+  return 0;  // Совпадения нет
+}
+
 int inputLogic(char* str, ParsingData arguments) {
   int rezult = 0;
   for (int i = 0; i < arguments.temp_count; i++) {
     char* temp = arguments.template[i];
-    if ((arguments.i && arguments.v && !strcasestr(str, temp)) ||
-        (arguments.i && !arguments.v && strcasestr(str, temp)) ||
+    if ((arguments.i && arguments.v && !strnicasestr(str, temp)) ||
+        (arguments.i && !arguments.v && strnicasestr(str, temp)) ||
         (!arguments.i && arguments.v && !strstr(str, temp)) ||
         (!arguments.i && !arguments.v && strstr(str, temp))) {
       rezult = 1;
       break;
     }
   }
-
   return rezult;
 }
 
