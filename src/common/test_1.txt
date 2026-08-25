@@ -1,0 +1,8 @@
+I am writing this text because 
+I need to check the functionality of my program. 
+    It should   output the result of the work, 
+which I will compare with the LIINUX command.
+    
+
+
+I am    hope everything will work correctly!
